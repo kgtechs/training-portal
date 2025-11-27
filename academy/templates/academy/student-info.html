@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main_content %}
+
+    <h4 class="card-title" style="text-align: center;" >Student Details</h4>&nbsp;&nbsp;&nbsp;&nbsp;
+    <div class="card w-30" style="width: 25rem; text-align: left; width: 400; margin: auto;">
+
+    <div class="card-body">
+        <h5 class="card-title text-muted">{{ student.first_name}} {{student.last_name }}</h5>
+        <br>
+        <p>Email: {{ student.email }}</p>
+        {% if student.is_active %}
+            <p class="card-text">Status: Active</p>
+        {% else %}
+            <p class="card-text">Status: In-Active</p>
+        {% endif %}
+        <p class="card-text">Courses: {{ student.enrolled_course }}</p>
+        <p class="card-text">Trainer: {{ student.trainer }}</p>
+        <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
+            <a href="{% url 'student-details' %}"><i class="fa fa-arrow-left" aria-hidden="true">&nbsp;Go back</i></a>
+    </div>
+
+{% endblock main_content %}

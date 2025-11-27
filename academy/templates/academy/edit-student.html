@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ student }}{% endblock title %}
+
+{% block main_content %}
+    <h4 class="card-title" style="text-align: center;" >Student Details</h4>&nbsp;&nbsp;&nbsp;&nbsp;
+    <div class="card w-40" style="width: 40rem; text-align: left; width: 500; margin: auto;">
+    <form action="{% url 'edit-student' student.id %}" method="POST">
+        {% csrf_token %}
+
+        {{ form | crispy }}
+
+        <button class="btn btn-primary" type="submit">Submit</button>&nbsp;
+        <a href="{% url 'student-details' %}"><i class="fa fa-arrow-left" aria-hidden="true">&nbsp;Go back</i></a>
+    </form>
+{% endblock main_content %}

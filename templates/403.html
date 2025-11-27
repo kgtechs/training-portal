@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>403 Forbidden</title>
+  <meta name="description" content="403 - Forbidden: You don't have permission to access this resource." />
+  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#7dd3fc;
+      --glass: rgba(255,255,255,0.03);
+      --danger:#fb7185;
+      --radius:16px;
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent),
+                  radial-gradient(900px 500px at 90% 90%, rgba(14,165,233,0.06), transparent),
+                  var(--bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+    }
+
+    .card{
+      width:min(980px, 96vw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:34px;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:28px;
+      align-items:center;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px) saturate(120%);
+    }
+
+    /* Illustration */
+    .illustration{
+      padding:18px;
+      border-radius:12px;
+      background: linear-gradient(135deg, rgba(13,42,68,0.35), rgba(34,11,52,0.4));
+      display:flex;align-items:center;justify-content:center;
+      min-height:220px;
+    }
+
+    svg{max-width:100%;height:auto;display:block}
+
+    h1{
+      margin:0 0 6px 0;
+      font-size:40px;
+      letter-spacing:-0.02em;
+      color:#e6eef8;
+    }
+    .code{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:8px;
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,0.03);
+      font-weight:600;color:var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+      font-size:14px;
+    }
+
+    p.lead{
+      margin:10px 0 22px 0;color:var(--muted);font-size:15px;line-height:1.5
+    }
+
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:600;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,#06b6d4,#7dd3fc);color:#04263b;border: none}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+    .btn-report{background:transparent;border:1px dashed rgba(255,255,255,0.06);color:var(--danger)}
+
+    .meta{margin-top:14px;font-size:13px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+    .muted-pill{padding:6px 10px;background:rgba(255,255,255,0.02);border-radius:999px;border:1px solid rgba(255,255,255,0.02)}
+
+    /* Responsive */
+    @media (max-width:860px){
+      .card{grid-template-columns:1fr;}
+      .illustration{min-height:180px}
+      h1{font-size:32px}
+    }
+
+    /* small footer */
+    .small{font-size:13px;color:var(--muted);margin-top:12px}
+
+    /* subtle animation */
+    .lock{-webkit-animation: float 4s ease-in-out infinite; animation: float 4s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+    /* focus styles */
+    .btn:focus{outline:3px solid rgba(125,211,252,0.12);outline-offset:3px}
+
+    /* light mode support (if user wants to embed) */
+    @media (prefers-color-scheme:light){
+      :root{--bg:#f7fbff;--card:#ffffff;--muted:#475569;--accent:#0ea5e9;--glass: rgba(2,6,23,0.02);color-scheme:light}
+      body{background:linear-gradient(180deg,#f8fafc,#eef2ff)}
+      .card{box-shadow:0 8px 30px rgba(13,38,63,0.06)}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="title">
+    <section class="illustration" aria-hidden="true">
+      <!-- Friendly lock + shield SVG -->
+      <svg class="lock" width="240" height="200" viewBox="0 0 240 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Locked shield illustration">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1">
+            <stop offset="0" stop-color="#7dd3fc" stop-opacity="0.95"/>
+            <stop offset="1" stop-color="#06b6d4" stop-opacity="0.95"/>
+          </linearGradient>
+        </defs>
+        <rect x="8" y="32" width="224" height="160" rx="20" fill="#071126" stroke="#0b1724" />
+        <path d="M120 22c18 0 32 14 32 32v18H88V54c0-18 14-32 32-32z" fill="url(#g1)" opacity="0.15" />
+        <g transform="translate(56,64)">
+          <rect x="8" y="26" width="128" height="86" rx="10" fill="#071428" stroke="#082034" />
+          <circle cx="72" cy="68" r="14" fill="#04263b" stroke="url(#g1)" stroke-width="3" />
+          <rect x="62" y="52" width="20" height="10" rx="5" fill="#062436" />
+        </g>
+        <g transform="translate(20,8)">
+          <path d="M120 20c16 0 28 12 28 28v12" stroke="url(#g1)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+        </g>
+      </svg>
+    </section>
+
+    <section>
+      <h1 id="title">403 — Access denied</h1>
+      <div class="code" aria-hidden="true">403 Forbidden</div>
+      <p class="lead">Sorry — you don’t have permission to view this page. This could be because you’re signed in with the wrong account, the resource is restricted, or access was blocked by security settings.</p>
+
+      <div class="actions" role="group" aria-label="403 actions">
+        <a class="btn btn-primary" href="/" onclick="track('home')" title="Go to homepage">🏠 Go to homepage</a>
+        <a class="btn btn-ghost" href="javascript:history.back()" title="Go back">↩️ Go back</a>
+        <!-- <a class="btn btn-report" href="/request-access" title="Request access">✉️ Request access</a> -->
+      </div>
+
+      <div class="meta" aria-hidden="false">
+        <div class="muted-pill">If you believe this is an error, contact <strong>support@trainingportal.com</strong></div>
+        <div class="muted-pill">Status: <strong>403</strong></div>
+        <div class="muted-pill">Time: <span id="ts"></span></div>
+      </div>
+
+      <p class="small">Tip: clear site cookies and try again, or sign in with an account that has access. If you’re the site admin, check permissions and web server rules.</p>
+
+      <script>
+        // Populate timestamp
+        document.getElementById('ts').textContent = new Date().toLocaleString();
+
+        // simple tracking stub
+        function track(action){
+          try{ console.log('track', action) }catch(e){}
+        }
+
+        // keyboard: press H to go home, R to request access
+        window.addEventListener('keyup', function(e){
+          if(e.key.toLowerCase()==='h') window.location.href = '/';
+          if(e.key.toLowerCase()==='r') window.location.href = '/request-access';
+        });
+      </script>
+    </section>
+  </main>
+</body>
+</html>

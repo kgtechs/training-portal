@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Trainers{% endblock title %}
+
+
+{% block main_content %}
+    <div class="card" >
+    <div class="card-body">
+        <h4 class="card-title" style="text-align: center;">Training Portal - Trainer Details</h4>&nbsp;&nbsp;&nbsp;&nbsp;
+        <br><br>
+        <table class="table table-light table-striped" style="
+            /* margin: 0 auto;  */
+            text-align: center; 
+            border-collapse: collapse;
+            /* width: 55%; */
+         ">
+        <thead>
+            <tr>
+                <th>Trainer</th>
+                <th>Full name</th>
+                <th>Expertise</th>
+                <th>Email</th>
+                {% if perms.academy.view_trainer or perms.academy.change_trainer or perms.academy.delete_trainer %}
+                    <th>Action</th>
+                {% endif %}
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for trainer in trainers %}
+                <tr>
+                    {% if trainer.trainer_photo %}
+                        <td><img src="{{ trainer.trainer_photo.url }}" alt="trainer image" width="50" height="50" class="round-circle"></td>
+                    {% else %}
+                        <td>-</td>
+                    {% endif %}
+                    <td>{{ trainer.full_name }}</td>
+                    <td>{{ trainer.expertise }}</td>
+                    <td>{{ trainer.email }}</td>
+                    {% if perms.academy.view_trainer or perms.academy.change_trainer or perms.academy.delete_trainer %}
+                    <td>
+                        <div>
+                            {% if perms.academy.view_trainer %}
+                                <a href="{% url 'trainer-info' trainer.id %}"><i class="fa fa-eye"></i></a>
+                            {% endif %}
+                            {% if perms.academy.change_trainer %}
+                                <a href="{% url 'edit-trainer' trainer.id %}"><i class="fa fa-edit"></i></a>
+                            {% endif %}
+                            {% if perms.academy.delete_trainer %}
+                                <a href="{% url 'delete-trainer' trainer.id %}"><i class="fa fa-trash"></i></a>
+                            {% endif %}
+                        </div>
+                    </td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+        <a href="{% url 'course-details' %}" class="card-link">Courses</a>
+        <a href="{% url 'student-details' %}" class="card-link">Students</a>
+    </div>
+
+</div>
+{% endblock main_content %}

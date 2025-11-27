@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ trainer }}{% endblock title %}
+
+{% block main_content %}
+
+    <h4 class="card-title" style="text-align: center;" >Trainer Details</h4>&nbsp;&nbsp;&nbsp;&nbsp;
+    <div class="card w-30" style="width: 25rem; text-align: left; width: 400; margin: auto;">
+        {% if trainer.trainer_photo %}
+            <img src="{{ trainer.trainer_photo.url }}" class="card-img-top" alt="course image not available">   
+        {% else %}
+            <img src="" class="card-img-top" alt="...">   
+        {% endif %}
+        <div class="card-body">
+            <h5 class="card-title text-muted">{{ trainer.full_name }}</h5>
+            <br>
+            <p>Email: {{ trainer.email }}</p>
+            <p class="card-text">Expertise in: {{ trainer.expertise.upper }}</p>
+            <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
+             <a href="{% url 'trainer-details' %}"><i class="fa fa-arrow-left" aria-hidden="true">&nbsp;Go back</i></a>
+        </div>
+    </div>
+
+    
+{% endblock main_content %}
+

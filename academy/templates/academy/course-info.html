@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ course_info }}{% endblock title %}
+
+{% block main_content %}
+
+    <h4 class="card-title" style="text-align: center;" >Course Details</h4>&nbsp;&nbsp;&nbsp;&nbsp;
+    <div class="card w-40" style="width: 40rem; text-align: left; width: 500; margin: auto;">
+        {% if course_info.course_image %}
+            <img src="{{ course_info.course_image.url }}" class="card-img-top" alt="course image not available">   
+        {% else %}
+            <img src="" class="card-img-top" alt="...">   
+        {% endif %}
+        <div class="card-body">
+            <h5 class="card-title text-muted">{{ course_info }}</h5>
+            <br>
+            <p>Course Duration: {{ course_info.duration }} weeks</p>
+            <p class="card-text">{{ course_info.description }}</p>
+            <!-- <a href="#" class="btn btn-primary">Go somewhere</a> -->
+             <a href="{% url 'course-details' %}"><i class="fa fa-arrow-left" aria-hidden="true">&nbsp;Go back</i></a>
+        </div>
+    </div>
+
+    
+{% endblock main_content %}
+
